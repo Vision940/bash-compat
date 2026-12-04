@@ -5,7 +5,7 @@ Source bash-compat in .bashrc to make the `bash-compat` command available locall
 The bash-compat file can also be made executable and added to your PATH to be run like a normal command.
 
 ## Documentation
-    bash-compat [-v VER[,VER] [-v] VER ...]] [-p PKG[,PKG] [-p] PKG ...]] [-m MINVER] [-h] CALL
+    bash-compat [-v VER[,VER] [-v VER ...]] [-p PKG[,PKG] [-p PKG ...]] [-m MINVER] [-h] CALL
 
         bash-compat tests provided CALL with every major/minor version of bash since 3.0
 
@@ -18,7 +18,7 @@ The bash-compat file can also be made executable and added to your PATH to be ru
         -h: print this help
 
 
-        bash-compat links $PWD into /testdir in the tested containers for script calls
+        bash-compat runs commands from \$PWD mounted as /testdir
 
         bash-compat inserts CALL into a heredoc script run in a container for the specified version
 

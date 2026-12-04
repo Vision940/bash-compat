@@ -36,7 +36,7 @@ __bash-compat_usage() {
   echo -e "    ${B}-m${N}: test for all versions greater than MINVER"
   echo -e "    ${B}-h${N}: print this help"
   echo
-  echo    "    bash-compat links \$PWD into /testdir in the tested containers for script calls"
+  echo    "    bash-compat runs commands from \$PWD mounted as /testdir"
   echo    "    bash-compat inserts CALL into a heredoc script run in a container for the specified version"
   echo
   echo    "    Example Usage:"
@@ -99,7 +99,7 @@ bash-compat() {
   for ver in "${versions[@]}"; do
     local image="bash:$ver"
     printf '%s\n' "Running \"$*\" on $image"
-    $CONTAINER_RUNTIME run -i -v "$PWD:/testdir" $image bash -s <<-EOF
+    $CONTAINER_RUNTIME run -i -v "$PWD:/testdir" -w /testdir $image bash -s <<-EOF
       ((${#packages[@]})) && {
         apk add --no-cache ${packages[@]} || exit
       }
