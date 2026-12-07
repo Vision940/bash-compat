@@ -59,7 +59,7 @@ bash-compat() {
       p) packages+=(${OPTARG//,/ }) ;;
       v)
         local veropts=()
-        veropts+=(${OPTARG//,/ })
+        IFS=, read -r -a veropts <<< "$OPTARG"
         for ver in "${veropts[@]}"; do
           if [[ " ${__bash_compat_version_list[@]} " =~ " $ver " ]]; then
             versions+=("$ver")
@@ -99,13 +99,15 @@ bash-compat() {
   for ver in "${versions[@]}"; do
     local image="bash:$ver"
     printf '%s\n' "Running \"$*\" on $image"
-    $CONTAINER_RUNTIME run -i -v "$PWD:/testdir" -w /testdir $image bash -s <<-EOF
-      ((${#packages[@]})) && {
-        apk add --no-cache ${packages[@]} || exit
-      }
-      $@
-      exit \$?
-		EOF
+    $CONTAINER_RUNTIME run -i --rm --name bash-compat-$$ \
+      -v "$PWD:/testdir" -w /testdir $image \
+      bash -s <<-EOF
+        ((${#packages[@]})) && {
+          apk add --no-cache ${packages[@]} || exit
+        }
+        $@
+        exit \$?
+			EOF
     local rc=$?
     ((rc)) && {
       printf '%s\n' "-bash-compat: err: bash:$ver failed"
