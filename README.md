@@ -1,4 +1,14 @@
+<p align="center">
+  <a href="https://github.com/VisionEngine">
+    <img src="https://raw.githubusercontent.com/VisionEngine/.github/main/assets/vision-engine.png"
+         alt="Vision Engine" width="400">
+  </a>
+</p>
+
 # bash-compat
+
+[![CI](https://github.com/Vision940/bash-compat/actions/workflows/ci.yml/badge.svg)](https://github.com/Vision940/bash-compat/actions/workflows/ci.yml)
+
 ## Install
 Source bash-compat in .bashrc to make the `bash-compat` command available locally.
 
