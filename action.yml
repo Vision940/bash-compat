@@ -1,0 +1,51 @@
+name: Bash Compatibility Tester
+description: Test GNU Bash commands and scripts across versions 3.0-5.3
+
+inputs:
+  versions:
+    description: String of comma-separated Bash versions
+    required: false
+    default: ''
+
+  min-version:
+    description: Minimum Bash version to test
+    required: false
+    default: ''
+
+  packages:
+    description: String of comma-separated Alpine packages to install
+    required: false
+    default: ''
+
+  command:
+    description: Command to execute in each Bash container
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Run Bash compatibility tests
+      shell: bash
+      working-directory: ${{ github.workspace }}
+      env:
+        CONTAINER_RUNTIME: docker
+        BC_VERSIONS: ${{ inputs.versions }}
+        BC_MIN_VERSION: ${{ inputs.min-version }}
+        BC_PACKAGES: ${{ inputs.packages }}
+        BC_COMMAND: ${{ inputs.command }}
+      run: |
+        args=()
+
+        [[ -n "$BC_VERSIONS" ]] &&
+          args+=(-v "$BC_VERSIONS")
+
+        [[ -n "$BC_MIN_VERSION" ]] &&
+          args+=(-m "$BC_MIN_VERSION")
+
+        [[ -n "$BC_PACKAGES" ]] &&
+          args+=(-p "$BC_PACKAGES")
+
+        docker info >/dev/null
+
+        bash "$GITHUB_ACTION_PATH/bash-compat" "${args[@]}" -- "$BC_COMMAND"
+

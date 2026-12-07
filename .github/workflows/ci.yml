@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test bash-compat
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check syntax
+        run: bash -n bash-compat
+
+      - name: Test bash-compat
+        uses: ./
+        with:
+          command: 'echo "Bash $BASH_VERSION (PID: $$)"'
+
