@@ -66,11 +66,11 @@ bash-compat() {
           else
             printf '%s\n' "-bash-compat: warn: version $ver is unsupported" 1>&2
           fi
-          ((${#versions[@]})) || {
-            printf '%s\n' "-bash-compat: err: no supported versions specified" 1>&2
-            return 2
-          }
         done
+        ((${#versions[@]})) || {
+          printf '%s\n' "-bash-compat: err: no supported versions specified" 1>&2
+          return 2
+        }
       ;;
       m)
         local minver=$OPTARG verfound=false
