@@ -42,6 +42,7 @@ __bash-compat_usage() {
   echo
   echo    "    Example Usage:"
   echo    "        bash-compat -v 4.4,3.0 'bash /testdir/script.sh'"
+  echo    "        bash-compat -v 3.1 -m 4.2 'echo \$BASH_VERSION'"
   echo    "        bash-compat -m 5.3 '{ test=\${ ls; }; echo \$test; }'"
   echo    "        bash-compat -v 5.3 'test=\${ ls; }; echo \$test'"
   echo    "        bash-compat -p sed -p gawk '{ sed --help; gawk --help; }'"

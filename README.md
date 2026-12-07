@@ -51,6 +51,8 @@ Docker is required in the action runner for `bash-compat` to work.
 ## Examples
 `bash-compat -v 4.4,3.0 'bash /testdir/script.sh'`
 
+`bash-compat -v 3.1 -m 4.2 'echo $BASH_VERSION'`
+
 `bash-compat -m 5.3 '{ test=${ ls; }; echo $test; }'`
 
 `bash-compat -v 5.3 'test=${ ls; }; echo $test'`
