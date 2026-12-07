@@ -57,7 +57,11 @@ bash-compat() {
   local opt OPTIND OPTARG
   while getopts ':p:v:m:' opt; do
     case "$opt" in
-      p) packages+=(${OPTARG//,/ }) ;;
+      p)
+        local pkgs=()
+        IFS=, read -r -a pkgs <<< "$OPTARG"
+        packages+=("${pkgs[@]}")
+      ;;
       v)
         local veropts=()
         IFS=, read -r -a veropts <<< "$OPTARG"
