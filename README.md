@@ -13,7 +13,7 @@ The bash-compat file can also be made executable and added to your PATH to be ru
 
         -p: install specified PKG(s)           (comma separated or multiple -p options)
 
-        -m: test for all versions greater than MINVER
+        -m: test for all versions >= MINVER
 
         -h: print this help
 
@@ -21,6 +21,32 @@ The bash-compat file can also be made executable and added to your PATH to be ru
         bash-compat runs commands from $PWD mounted as /testdir
 
         bash-compat inserts CALL into a heredoc script run in a container for the specified version
+
+        bash-compat will exit if CALL fails to execute for the currently running version
+
+## GitHub Actions
+`bash-compat` can be run as an action in CI testing.
+
+```yaml
+- uses: actions/checkout@v4
+
+- uses: Vision940/bash-compat@v1.0.0
+  with:
+    command: 'echo "$BASH_VERSION"'
+```
+
+The action inputs are the same as the CLI inputs. The valid action input fields are:
+
+    min-version
+    versions      (comma-separated)
+    packages      (comma-separated)
+    command       (required)
+
+The action simply passes the inputs provided to the `bash-compat` command, and it succeeds if the command succeeds on all specified versions.
+
+The repository in which the action is running is mounted as `/testdir`.
+
+Docker is required in the action runner for `bash-compat` to work.
 
 ## Examples
 `bash-compat -v 4.4,3.0 'bash /testdir/script.sh'`
