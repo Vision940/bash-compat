@@ -28,7 +28,7 @@ The bash-compat file can also be made executable and added to your PATH to be ru
         -h: print this help
 
 
-        bash-compat runs commands from $PWD mounted as /testdir
+        bash-compat runs commands from ${BC_WORKDIR:-$PWD} mounted as /testdir
 
         bash-compat inserts CALL into a heredoc script run in a container for the specified version
 
