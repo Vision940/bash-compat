@@ -40,7 +40,7 @@ The bash-compat file can also be made executable and added to your PATH to be ru
 ```yaml
 - uses: actions/checkout@v4
 
-- uses: Vision940/bash-compat@v1.0.0
+- uses: Vision940/bash-compat@v1.0.1
   with:
     command: 'echo "$BASH_VERSION"'
 ```
